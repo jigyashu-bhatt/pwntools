@@ -1,0 +1,21 @@
+@echo off
+:: Define export folder on Desktop
+set "EXPORT_DIR=%USERPROFILE%\Desktop\result"
+mkdir "%EXPORT_DIR%"
+
+:: Move your exported CSVs (update names if you saved differently)
+if exist "%USERPROFILE%\Downloads\chrome_passwords.csv" move "%USERPROFILE%\Downloads\chrome_passwords.csv" "%EXPORT_DIR%\chrome.csv"
+if exist "%USERPROFILE%\Downloads\edge_passwords.csv" move "%USERPROFILE%\Downloads\edge_passwords.csv" "%EXPORT_DIR%\edge.csv"
+if exist "%USERPROFILE%\Downloads\firefox_passwords.csv" move "%USERPROFILE%\Downloads\firefox_passwords.csv" "%EXPORT_DIR%\firefox.csv"
+if exist "%USERPROFILE%\Downloads\brave_passwords.csv" move "%USERPROFILE%\Downloads\brave_passwords.csv" "%EXPORT_DIR%\brave.csv"
+
+:: Combine all into one result.csv
+if exist "%EXPORT_DIR%\result.csv" del "%EXPORT_DIR%\result.csv"
+copy /b "%EXPORT_DIR%\*.csv" "%EXPORT_DIR%\result.csv"
+
+echo ==========================================================
+echo All exported password CSVs have been moved to:
+echo %EXPORT_DIR%
+echo Final combined file: result.csv
+echo ==========================================================
+pause
